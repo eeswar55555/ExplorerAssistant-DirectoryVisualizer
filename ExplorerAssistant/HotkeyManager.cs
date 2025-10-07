@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Windows;
 using System.Windows.Interop;
-using System.Windows.Media;
 
 namespace ExplorerAssistant
 {
@@ -15,7 +14,7 @@ namespace ExplorerAssistant
 
         private readonly Window _window;
         private HwndSource _source;
-        private MainWindow _popup; // single popup instance
+        private MainWindow _popup;
 
         public HotkeyManager(Window window)
         {
@@ -54,35 +53,35 @@ namespace ExplorerAssistant
         {
             Application.Current.Dispatcher.Invoke(() =>
             {
-                // If popup exists but was closed, reset it
-                if (_popup != null && PresentationSource.FromVisual(_popup) == null)
-                    _popup = null;
-
-                // If popup visible, hide it
-                if (_popup != null && _popup.IsVisible)
-                {
-                    _popup.Hide();
-                    return;
-                }
-
-                // Get current focused Explorer path
-                string path = ExplorerTracker.GetFocusedExplorerPath();
+                string path = ExplorerTracker.GetCurrentFocusedExplorerPath();
                 if (string.IsNullOrEmpty(path)) return;
 
-                // Initialize popup if null
                 if (_popup == null)
+                {
                     _popup = new MainWindow();
+                    _popup.Topmost = true;
+                    _popup.Closing += (s, e) => e.Cancel = true; // Prevent permanent close
+                }
 
                 _popup.UpdateDirectory(path);
-                _popup.Show();
-                _popup.Activate();
+
+                // Toggle visibility
+                if (_popup.Visibility != Visibility.Visible)
+                {
+                    _popup.Visibility = Visibility.Visible;
+                    _popup.Activate();
+                }
+                else
+                {
+                    _popup.Visibility = Visibility.Collapsed;
+                }
             });
         }
 
         private static class NativeMethods
         {
             [System.Runtime.InteropServices.DllImport("user32.dll")]
-            public static extern bool RegisterHotKey(IntPtr hWnd, int id, uint fsModifiers, uint vk);
+            public static extern bool RegisterHotKey(IntPtr hWnd, int id, uint fsModifiers, int vk);
 
             [System.Runtime.InteropServices.DllImport("user32.dll")]
             public static extern bool UnregisterHotKey(IntPtr hWnd, int id);

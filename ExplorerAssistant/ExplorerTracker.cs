@@ -10,32 +10,28 @@ namespace ExplorerAssistant
         [DllImport("user32.dll")]
         private static extern IntPtr GetForegroundWindow();
 
-        public static string GetFocusedExplorerPath()
+        public static string GetCurrentFocusedExplorerPath()
         {
-            IntPtr foregroundHwnd = GetForegroundWindow();
-            if (foregroundHwnd == IntPtr.Zero) return null;
+            IntPtr hwnd = GetForegroundWindow();
+            if (hwnd == IntPtr.Zero) return null;
 
-            var shellWindows = new ShellWindows();
-
-            foreach (InternetExplorer window in shellWindows)
+            var shellWindows = new SHDocVw.ShellWindows();
+            foreach (SHDocVw.InternetExplorer ie in shellWindows)
             {
-                if ((IntPtr)window.HWND != foregroundHwnd) continue;
-
-                try
+                if ((IntPtr)ie.HWND == hwnd)
                 {
-                    dynamic doc = window.Document;
-                    string path = doc?.Folder?.Self?.Path;
-
-                    if (!string.IsNullOrEmpty(path) && Directory.Exists(path))
-                        return path;
+                    try
+                    {
+                        dynamic doc = ie.Document;
+                        string path = doc?.Folder?.Self?.Path;
+                        if (!string.IsNullOrEmpty(path) && Directory.Exists(path))
+                            return path;
+                    }
+                    catch { }
                 }
-                catch (COMException) { /* not a folder window, ignore */ }
-                catch { /* other exceptions ignored */ }
-
-                break; // we already matched foreground window
             }
-
             return null;
         }
     }
+
 }
