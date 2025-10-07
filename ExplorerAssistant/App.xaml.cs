@@ -1,5 +1,7 @@
 ﻿using System.Windows;
 
+
+
 namespace ExplorerAssistant
 {
     public partial class App : Application
