@@ -1,0 +1,16 @@
+﻿<Window x:Class="ExplorerAssistant.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Explorer Assistant" Height="500" Width="400"
+        WindowStartupLocation="Manual" Topmost="True" ResizeMode="NoResize"
+        WindowStyle="ToolWindow">
+    <Grid Margin="10">
+        <StackPanel>
+            <TextBlock Text="Current Directory Contents:" FontWeight="Bold" Margin="0,0,0,10"/>
+            <ScrollViewer Height="400" VerticalScrollBarVisibility="Auto">
+                <TextBox x:Name="DirectoryTextBox" TextWrapping="Wrap" IsReadOnly="True" FontFamily="Consolas"/>
+            </ScrollViewer>
+            <Button Content="Close" Click="CloseButton_Click" Margin="0,10,0,0" Width="100" HorizontalAlignment="Right"/>
+        </StackPanel>
+    </Grid>
+</Window>
