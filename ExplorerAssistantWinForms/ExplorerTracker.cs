@@ -7,6 +7,7 @@ namespace ExplorerAssistant
 {
     public static class ExplorerTracker
     {
+        // This file requires no changes, just the COM reference.
         [DllImport("user32.dll")]
         private static extern IntPtr GetForegroundWindow();
 
@@ -33,5 +34,4 @@ namespace ExplorerAssistant
             return null;
         }
     }
-
 }

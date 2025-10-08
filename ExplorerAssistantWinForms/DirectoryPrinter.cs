@@ -1,11 +1,10 @@
 ﻿using System;
 using System.IO;
 using System.Text;
-using System.Windows.Controls;
 
 public static class DirectoryPrinter
 {
-    // For GUI, we return a formatted string
+    // This file requires no changes.
     public static string GetDirectoryString(string path, string indent = "")
     {
         StringBuilder sb = new StringBuilder();
